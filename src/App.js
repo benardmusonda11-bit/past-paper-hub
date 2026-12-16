@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+        import React, { useState, useMemo, useEffect } from 'react';
 import { BookOpen, Folder, Download, Loader, Menu, X, Search } from 'lucide-react';
 import Analytics from './Analytics';
 import TutorBot from './TutorBot';
@@ -44,32 +44,32 @@ function Layout({ view, go, children }) {
   const [open, setOpen] = useState(false);
   const links = LINKS.map(([id, label]) => (
     <button key={id} onClick={() => { go(id); setOpen(false); }}
-      className={`text-left font-semibold py-1 border-b-2 ${view === id ? 'border-amber-400 text-white' : 'border-transparent text-blue-200 hover:text-white'}`}>
+      className={`text-left font-semibold py-1 border-b-2 ${view === id ? 'border-green-800 text-green-900' : 'border-transparent text-gray-600 hover:text-gray-900'}`}>
       {label}
     </button>
   ));
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col">
-      <header className="bg-blue-950 sticky top-0 z-20">
+    <div className="min-h-screen bg-white flex flex-col">
+      <header className="bg-white border-b border-gray-200 sticky top-0 z-20">
         <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
           <button onClick={() => go('home')} className="flex items-center gap-2">
-            <img src="/past_paper_hub.png" alt="" className="h-10 w-auto bg-white rounded p-1" />
-            <span className="font-bold text-white">Past Paper Hub</span>
+            <img src="/past_paper_hub.png" alt="" className="h-10 w-auto" />
+            <span className="font-bold text-gray-900">Past Paper Hub</span>
           </button>
           <nav className="hidden md:flex gap-6">{links}</nav>
-          <button onClick={() => setOpen(!open)} aria-label="Menu" className="md:hidden text-white p-2">
+          <button onClick={() => setOpen(!open)} aria-label="Menu" className="md:hidden text-gray-900 p-2">
             {open ? <X /> : <Menu />}
           </button>
         </div>
         {open && <nav className="md:hidden flex flex-col gap-3 px-4 pb-4">{links}</nav>}
       </header>
-      <main className="flex-grow max-w-5xl w-full mx-auto px-4 py-10">{children}</main>
-      <footer className="bg-blue-950 text-blue-200">
-        <div className="max-w-5xl mx-auto px-4 py-8 flex flex-col md:flex-row justify-between gap-4">
+      <main className="flex-grow max-w-5xl w-full mx-auto px-4 py-6 sm:py-10">{children}</main>
+      <footer className="border-t border-gray-200 text-gray-600">
+        <div className="max-w-5xl mx-auto px-4 pt-6 pb-24 flex flex-col md:flex-row justify-between gap-4">
           <p>Free ECZ past papers for Zambian students.</p>
           <div className="flex flex-col md:items-end">
-            <a href={`mailto:${EMAIL}`} className="hover:text-white">{EMAIL}</a>
-            <a href="tel:+260764877770" className="hover:text-white">{PHONE}</a>
+            <a href={`mailto:${EMAIL}`} className="hover:text-gray-900">{EMAIL}</a>
+            <a href="tel:+260764877770" className="hover:text-gray-900">{PHONE}</a>
             <span>© {new Date().getFullYear()} Past Paper Hub, Lusaka</span>
           </div>
         </div>
@@ -80,14 +80,14 @@ function Layout({ view, go, children }) {
 
 function LevelPicker({ onPick }) {
   return ['New curriculum', 'Old curriculum'].map(group => (
-    <section key={group} className="mb-8">
-      <h2 className="text-lg font-bold text-gray-900 mb-3">{group}</h2>
-      <div className="grid sm:grid-cols-3 gap-3">
+    <section key={group} className="max-w-md mx-auto mb-8">
+      <h2 className="text-center text-sm font-semibold text-gray-500 mb-3">{group}</h2>
+      <div className="flex flex-col gap-3">
         {LEVELS.filter(l => l.group === group).map(l => (
           <button key={l.id} onClick={() => onPick(l.id)}
-            className="text-left bg-white border border-slate-200 border-t-4 border-t-blue-900 rounded-lg p-5 hover:border-t-amber-400 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-amber-400">
-            <span className="block text-3xl font-bold text-blue-950">{l.name}</span>
-            <span className="block text-sm text-gray-600 mt-1">{l.note}</span>
+            className="w-full bg-green-900 hover:bg-green-800 text-white rounded-xl py-4 px-4 text-center focus:outline-none focus:ring-4 focus:ring-amber-300">
+            <span className="block text-2xl font-bold">{l.name}</span>
+            <span className="block text-sm text-green-100">{l.note}</span>
           </button>
         ))}
       </div>
@@ -150,15 +150,15 @@ function PastPaperHub() {
   if (view === 'home' || view === 'grades') {
     page = (
       <>
-        <h1 className="text-4xl font-bold text-blue-950 mb-2">Which exam are you writing?</h1>
-        <p className="text-gray-600 mb-8">Free ECZ past papers. No registration.</p>
+        <h1 className="text-center text-2xl sm:text-4xl font-bold text-gray-900 mb-2">ECZ past papers, free to download</h1>
+        <p className="text-center text-gray-600 mb-8">Choose your exam to start.</p>
         <LevelPicker onPick={pickLevel} />
       </>
     );
   } else if (view === 'about') {
     page = (
       <div className="max-w-2xl space-y-4 text-lg text-gray-700">
-        <h1 className="text-4xl font-bold text-blue-950">About Past Paper Hub</h1>
+        <h1 className="text-4xl font-bold text-green-900">About Past Paper Hub</h1>
         <p>Past papers are often scattered and hard to find. Past Paper Hub puts them in one free place so every Zambian student can practise before the real exam.</p>
         <p>We cover both the old curriculum and the new 2023 curriculum.</p>
       </div>
@@ -166,9 +166,9 @@ function PastPaperHub() {
   } else if (view === 'contact') {
     page = (
       <div className="max-w-2xl space-y-3 text-gray-700">
-        <h1 className="text-4xl font-bold text-blue-950">Contact us</h1>
-        <p>Email: <a className="text-blue-700 underline" href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
-        <p>Phone: <a className="text-blue-700 underline" href="tel:+260764877770">{PHONE}</a></p>
+        <h1 className="text-4xl font-bold text-green-900">Contact us</h1>
+        <p>Email: <a className="text-green-800 underline" href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+        <p>Phone: <a className="text-green-800 underline" href="tel:+260764877770">{PHONE}</a></p>
         <p>Built by Benard Musonda, a second-year Computer Science student at the University of Zambia. Get in touch to contribute papers, report bugs or collaborate.</p>
       </div>
     );
@@ -176,8 +176,8 @@ function PastPaperHub() {
     const matches = level.subjects.filter(s => s.toLowerCase().includes(query.toLowerCase()));
     page = (
       <>
-        <button onClick={() => go('grades')} className="text-blue-700 font-semibold mb-4">Back to exams</button>
-        <h1 className="text-3xl font-bold text-blue-950 mb-4">{level.name} subjects</h1>
+        <button onClick={() => go('grades')} className="text-green-800 font-semibold mb-4">Back to exams</button>
+        <h1 className="text-2xl sm:text-3xl font-bold text-green-900 mb-4">{level.name} subjects</h1>
         <label className="flex items-center gap-2 bg-white border border-slate-300 rounded-lg px-3 mb-5">
           <Search size={18} className="text-gray-400" />
           <input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search subjects" className="w-full py-3 outline-none" />
@@ -185,7 +185,7 @@ function PastPaperHub() {
         <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3">
           {matches.map(s => (
             <button key={s} onClick={() => { setSubject(s); setPapers([]); setYear(''); setView('papers'); }}
-              className="flex items-center gap-3 text-left bg-white border border-slate-200 rounded-lg p-4 hover:border-blue-900">
+              className="flex items-center gap-3 text-left bg-white border border-slate-200 rounded-lg p-4 hover:border-green-900">
               <Folder className="text-amber-500 flex-shrink-0" />
               <span className="font-semibold text-gray-900">{s}</span>
             </button>
@@ -197,9 +197,9 @@ function PastPaperHub() {
   } else {
     page = (
       <>
-        <button onClick={() => { setSubject(null); setView('subjects'); }} className="text-blue-700 font-semibold mb-4">Back to subjects</button>
+        <button onClick={() => { setSubject(null); setView('subjects'); }} className="text-green-800 font-semibold mb-4">Back to subjects</button>
         <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-          <h1 className="text-3xl font-bold text-blue-950">{level?.name} {subject}</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold text-green-900">{level?.name} {subject}</h1>
           {years.length > 0 && (
             <select value={year} onChange={e => setYear(e.target.value)} aria-label="Year" className="px-4 py-2 border border-slate-300 rounded-lg bg-white">
               <option value="">All years</option>
@@ -207,7 +207,7 @@ function PastPaperHub() {
             </select>
           )}
         </div>
-        {loading && <Loader size={36} className="mx-auto text-blue-900 animate-spin" />}
+        {loading && <Loader size={36} className="mx-auto text-green-900 animate-spin" />}
         {error && (
           <p className="text-red-600">{error} <button onClick={fetchPapers} className="underline">Try again</button></p>
         )}
@@ -221,7 +221,7 @@ function PastPaperHub() {
           <div className="divide-y divide-slate-200 border border-slate-200 rounded-lg bg-white">
             {shown.map(paper => (
               <button key={paper.id} onClick={() => download(paper)} className="w-full flex items-center justify-between gap-3 px-4 py-4 text-left hover:bg-amber-50">
-                <span className="font-semibold text-blue-900">{paper.year} {paper.paper_type}</span>
+                <span className="font-semibold text-green-900">{paper.year} {paper.paper_type}</span>
                 <Download size={18} className="text-gray-500" />
               </button>
             ))}
